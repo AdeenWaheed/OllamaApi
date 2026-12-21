@@ -1,0 +1,98 @@
+# Requests for the Ollama REST API. Works with Visual Studio, Rider and the VS Code "REST Client" extension.
+# Paste your key below (see README: "Set your API key"). Do not commit a real key.
+@host = http://localhost:5080
+@apiKey = paste-your-key-here
+
+### Health (no key needed)
+GET {{host}}/health
+
+### Chat, whole answer at once
+POST {{host}}/api/v1/chat
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "messages": [
+    { "role": "system", "content": "You are a concise assistant." },
+    { "role": "user", "content": "Explain what an API is in two sentences." }
+  ],
+  "options": { "temperature": 0.3 }
+}
+
+### Chat, streamed token by token (Server-Sent Events)
+POST {{host}}/api/v1/chat/stream
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "model": "llama3.2",
+  "messages": [ { "role": "user", "content": "Write a haiku about local AI." } ]
+}
+
+### Chat in JSON mode
+POST {{host}}/api/v1/chat
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "messages": [ { "role": "user", "content": "List three primary colors as JSON: {\"colors\": [...]}" } ],
+  "format": "json"
+}
+
+### Generate, whole answer at once
+POST {{host}}/api/v1/generate
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "prompt": "What is the capital of France?",
+  "system": "Answer in one word."
+}
+
+### Generate, streamed
+POST {{host}}/api/v1/generate/stream
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "prompt": "Count from 1 to 10."
+}
+
+### Embeddings
+POST {{host}}/api/v1/embeddings
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "input": ["The cat sat on the mat.", "A feline rested on the rug."]
+}
+
+### Installed models
+GET {{host}}/api/v1/models
+X-Api-Key: {{apiKey}}
+
+### Models loaded in memory
+GET {{host}}/api/v1/models/running
+X-Api-Key: {{apiKey}}
+
+### One model's details
+GET {{host}}/api/v1/models/llama3.2:latest
+X-Api-Key: {{apiKey}}
+
+### Pull a model (waits until done)
+POST {{host}}/api/v1/models/pull
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{ "name": "qwen2.5:0.5b" }
+
+### Pull a model with live progress (SSE)
+POST {{host}}/api/v1/models/pull/stream
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{ "name": "qwen2.5:0.5b" }
+
+### Delete a model
+DELETE {{host}}/api/v1/models/qwen2.5:0.5b
+X-Api-Key: {{apiKey}}
