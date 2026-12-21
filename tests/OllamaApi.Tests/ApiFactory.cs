@@ -16,7 +16,7 @@ public sealed class ApiFactory(string? apiKey = ApiFactory.TestKey) : WebApplica
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        // Not "Development", so the developer's real user-secrets are not loaded.
+        // Not "Development", so the developer's real key in appsettings.Development.json is not loaded.
         builder.UseEnvironment("Testing");
         builder.ConfigureAppConfiguration((_, config) =>
         {

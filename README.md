@@ -28,10 +28,18 @@ Without a supported GPU, models run on the CPU. Small models (1–3B parameters)
 
 ## Run it
 
+Put your API key in `src/OllamaApi/appsettings.Development.json`. It's read only in Development, which is what Visual Studio and `dotnet run` use:
+
+```json
+"Auth": {
+  "ApiKeys": [ "<a-long-random-key>" ]
+}
+```
+
+Then run it from Visual Studio (F5, opens Swagger) or:
+
 ```powershell
 cd src/OllamaApi
-# Set your API key (stored outside the project, in your user profile):
-dotnet user-secrets set "Auth:ApiKeys:0" "<a-long-random-key>"
 dotnet run
 ```
 
@@ -40,8 +48,9 @@ To try the protected endpoints there, click **Authorize** and paste your key.
 
 - If you set no key, every `/api` request gets **401**. The API fails closed on purpose, and a warning is logged at startup.
 - To make a random key: `[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))`
-- Instead of user-secrets, you can set the environment variable `Auth__ApiKeys__0`.
-- To accept several keys, add `Auth:ApiKeys:1`, `Auth:ApiKeys:2`, and so on.
+- The key is stored as plain text in the project. Don't commit a real key: remove it first or add the file to `.gitignore`.
+- Outside Development, set the environment variable `Auth__ApiKeys__0` instead.
+- To accept several keys, add more entries to the `ApiKeys` array (or `Auth__ApiKeys__1`, and so on).
 
 ## Endpoints
 
@@ -155,7 +164,7 @@ curl.exe -N http://localhost:5080/api/v1/chat/stream -H "X-Api-Key: $key" -H "Co
 | `Ollama:DefaultModel` | `llama3.2` | Chat and generate model when a request names none |
 | `Ollama:DefaultEmbeddingModel` | `nomic-embed-text` | Embedding model when a request names none |
 | `Ollama:RequestTimeoutMinutes` | `10` | Time limit for non-streaming calls |
-| `Auth:ApiKeys` | `[]` | Accepted keys. Set them with user-secrets or env vars, never here |
+| `Auth:ApiKeys` | `[]` | Accepted keys. Leave empty here; set them in `appsettings.Development.json` or env vars |
 
 ## Project layout
 

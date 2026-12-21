@@ -41,7 +41,7 @@ builder.Services.AddSwaggerGen(c =>
         Type = SecuritySchemeType.ApiKey,
         In = ParameterLocation.Header,
         Name = ApiKeyMiddleware.HeaderName,
-        Description = "Your API key (set with dotnet user-secrets, see README).",
+        Description = "Your API key (Auth:ApiKeys in appsettings.Development.json, see README).",
     });
     c.AddSecurityRequirement(doc => new OpenApiSecurityRequirement
     {
@@ -58,8 +58,8 @@ var auth = app.Services.GetRequiredService<IOptions<AuthOptions>>().Value;
 if (!auth.ApiKeys.Any(k => !string.IsNullOrWhiteSpace(k)))
 {
     app.Logger.LogWarning(
-        "No API key is configured, so every /api request will get 401. Set one with: " +
-        "dotnet user-secrets set \"Auth:ApiKeys:0\" \"<your-key>\"");
+        "No API key is configured, so every /api request will get 401. Add one under " +
+        "Auth:ApiKeys in appsettings.Development.json, or set the Auth__ApiKeys__0 environment variable.");
 }
 
 app.UseExceptionHandler();
